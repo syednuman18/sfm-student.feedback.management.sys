@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>STUDENT FEEDBACK MANAGEMENT SYSTEM</title>
+<style>
+body{font-family:times new roman,serif;background:#D9F7E6;margin:8px;padding:8px;}
+header{background:#000;border:8px solid #77DD77;color:#77DD77;font-weight:bold;padding:26px 0;text-align:center;font-size:36px;}
+.container{max-width:900px;margin:32px auto;background:#F2FFF6;padding:24px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2{background:#000;color:#77DD77;font-weight:bold;font-style:italic;font-size:30px;text-align:center;padding:12px;border-radius:6px;margin-bottom:22px;}
+label{display:block;margin-top:17px;font-weight:bold;}
+input[type="text"],input[type="email"],textarea{width:100%;padding:12px;margin-top:6px;border:3px solid #ccc;border-radius:5px;}
+textarea{resize:vertical;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.box{border:6px solid #ccc;padding:16px;border-radius:7px;}
+.stars{display:flex;gap:8px;margin-top:8px;font-size:30px;cursor:pointer;}
+.star{color:#fff;-webkit-text-stroke:3px #000;transition:transform .2s;}
+.star:hover{transform:scale(1.2);}
+.star.selected{color:#FFD700;text-shadow:2px 2px 6px #b8860b,0 0 8px #ffec8b;-webkit-text-stroke:0;}
+.rating-text{margin-top:10px;font-weight:bold;font-style:italic;color:#000;font-size:24px;text-decoration:underline;text-decoration-thickness:6px;}
+.btn{margin-top:24px;padding:18px 30px;border:none;border-radius:7px;cursor:pointer;font-size:26px;}
+.submit-btn{background:#000;color:#77DD77;}
+.submit-btn:hover{background:#222;}
+.admin-btn{background:#000;color:#77DD77;font-size:26px;margin-left:14px;}
+.admin-btn:hover{background:#333;}
+footer{text-align:center;margin-top:40px;font-size:28px;padding:14px;background:#77DD77;color:#000;}
+</style>
+</head>
+<body>
+
+<header>
+  STUDENT FEEDBACK MANAGEMENT SYSTEM 
+</header>
+
+<div class="container" id="formContainer">
+  <h2>STUDENT FEEDBACK FORM (FILL DETAILS)</h2>
+  <form id="feedbackForm">
+    <label for="name">STUDENT NAME :</label>
+    <input type="text" id="name" required>
+
+    <label for="email">STUDENT EMAIL ADDRESS :</label>
+    <input type="email" id="email" required>
+
+    <label for="usn">STUDENT USN :</label>
+    <input type="text" id="usn" placeholder="Example: 3NA23CSXYZ (Enter 10 characters)" required>
+
+    <label for="course">COURSE- (department Name) :</label>
+    <input type="text" id="course" required>
+
+    <div class="grid">
+      <!-- Subject boxes same as before -->
+      <div class="box">
+        <label>SUBJECT 1 NAME :</label>
+        <input type="text" id="subject1">
+        <label>FACULTY 1 NAME :</label>
+        <input type="text" id="faculty1">
+        <div class="stars" data-rating="1">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText1"></div>
+        <label>Additional comments</label>
+        <textarea id="comments1" rows="3"></textarea>
+      </div>
+      <!-- Repeat for Subjects 2–6 (unchanged, same structure as above) -->
+      <div class="box">
+        <label>SUBJECT 2 NAME :</label>
+        <input type="text" id="subject2">
+        <label>FACULTY 2 NAME :</label>
+        <input type="text" id="faculty2">
+        <div class="stars" data-rating="2">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText2"></div>
+        <label>Additional comments</label>
+        <textarea id="comments2" rows="3"></textarea>
+      </div>
+      <div class="box">
+        <label>SUBJECT 3 NAME :</label>
+        <input type="text" id="subject3">
+        <label>FACULTY 3 NAME :</label>
+        <input type="text" id="faculty3">
+        <div class="stars" data-rating="3">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText3"></div>
+        <label>Additional comments</label>
+        <textarea id="comments3" rows="3"></textarea>
+      </div>
+      <div class="box">
+        <label>SUBJECT 4 NAME :</label>
+        <input type="text" id="subject4">
+        <label>FACULTY 4 NAME :</label>
+        <input type="text" id="faculty4">
+        <div class="stars" data-rating="4">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText4"></div>
+        <label>Additional comments</label>
+        <textarea id="comments4" rows="3"></textarea>
+      </div>
+      <div class="box">
+        <label>SUBJECT 5 NAME :</label>
+        <input type="text" id="subject5">
+        <label>FACULTY 5 NAME :</label>
+        <input type="text" id="faculty5">
+        <div class="stars" data-rating="5">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText5"></div>
+        <label>Additional comments</label>
+        <textarea id="comments5" rows="3"></textarea>
+      </div>
+      <div class="box">
+        <label>SUBJECT 6 NAME :</label>
+        <input type="text" id="subject6">
+        <label>FACULTY 6 NAME :</label>
+        <input type="text" id="faculty6">
+        <div class="stars" data-rating="6">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText6"></div>
+        <label>Additional comments</label>
+        <textarea id="comments6" rows="3"></textarea>
+      </div>
+<div class="box">
+        <label>SUBJECT 7 NAME :</label>
+        <input type="text" id="subject7">
+        <label>FACULTY 7 NAME :</label>
+        <input type="text" id="faculty7">
+        <div class="stars" data-rating="7">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText7"></div>
+        <label>Additional comments</label>
+        <textarea id="comments7" rows="3"></textarea>
+      </div>
+<div class="box">
+        <label>SUBJECT 8 NAME :</label>
+        <input type="text" id="subject8">
+        <label>FACULTY 8 NAME :</label>
+        <input type="text" id="faculty8">
+        <div class="stars" data-rating="8">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText8"></div>
+        <label>Additional comments</label>
+        <textarea id="comments8" rows="3"></textarea>
+      </div>
+<div class="box">
+        <label>SUBJECT 9 NAME :</label>
+        <input type="text" id="subject9">
+        <label>FACULTY 9 NAME :</label>
+        <input type="text" id="faculty9">
+        <div class="stars" data-rating="9">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <div class="rating-text" id="ratingText9"></div>
+        <label>Additional comments</label>
+        <textarea id="comments9" rows="3"></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn submit-btn">SUBMIT FEEDBACK</button>
+    <button type="button" class="btn admin-btn" id="adminBtn">ADMIN PANEL</button>
+  </form>
+</div>
+
+<footer>
+  SFM---STUDENT FEEDBACK MANAGEMENT SYSTEM 
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";                         
+import { getFirestore, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCWAu5JS9tMSCVJI0bjHRoXUkxBRcTy6oI",
+  authDomain: "sfm-feedback-system.firebaseapp.com",
+  projectId: "sfm-feedback-system",
+  storageBucket: "sfm-feedback-system.firebasestorage.app",
+  messagingSenderId: "803809181569",
+  appId: "1:803809181569:web:5514c62285e2bb5af6b280",
+  measurementId: "G-D0FG04711S"
+};
+
+const app = initializeApp(firebaseConfig);
+getAnalytics(app);
+const db = getFirestore(app);
+
+document.addEventListener('DOMContentLoaded', () => {
+const ratingLabels = { '1':'Poor','2':'Average','3':'Good','4':'Very Good','5':'Excellent' };
+
+// Star ratings
+document.querySelectorAll('.stars').forEach((starsDiv, idx) => {
+  const stars = Array.from(starsDiv.querySelectorAll('.star'));
+  const ratingText = document.getElementById('ratingText'+(idx+1));
+  let selectedRating = 0;
+  stars.forEach(star=>{
+    star.addEventListener('click', ()=>{
+      const value = parseInt(star.dataset.value);
+      if(selectedRating===value){ selectedRating=0; stars.forEach(s=>s.classList.remove('selected')); ratingText.textContent=''; }
+      else{ selectedRating=value; stars.forEach(s=>s.classList.remove('selected')); for(let i=0;i<value;i++){ stars[i].classList.add('selected'); } ratingText.textContent=ratingLabels[String(value)]; }
+      starsDiv.dataset.selected=String(selectedRating);
+    });
+  });
+  starsDiv.dataset.selected='0';
+});
+
+// Admin button
+document.getElementById('adminBtn').addEventListener('click', ()=>{ window.location.href='admin.html'; });
+
+// Form submission
+document.getElementById('feedbackForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const usn = document.getElementById('usn').value.trim();
+  const course = document.getElementById('course').value.trim();
+
+  // USN validation
+  if(usn.length!==10){ alert('USN must have exactly 10 characters.'); return; }
+  const lastThree = usn.slice(-3);
+  if(!/^[0-9]{3}$/.test(lastThree)){ alert('Last three characters of USN must be numbers.'); return; }
+
+  // Check if USN already exists
+  const q = query(collection(db,'feedbacks'), where('usn','==',usn));
+  const snapshot = await getDocs(q);
+  if(!snapshot.empty){ alert('This USN has already submitted feedback.'); return; }
+
+  // Collect subject data
+  let subjects = [], atLeastOne=false;
+  for(let i=1;i<=9;i++){
+    const sub=document.getElementById('subject'+i).value.trim();
+    const fac=document.getElementById('faculty'+i).value.trim();
+    const comments=document.getElementById('comments'+i).value.trim();
+    const starsDiv=document.querySelector('.stars[data-rating="'+i+'"]');
+    let ratingNum = parseInt(starsDiv.dataset.selected)||0;
+    if(sub || fac || ratingNum>0 || comments) atLeastOne=true;
+    const ratingLabel = ratingNum>0 ? ratingLabels[String(ratingNum)] : '';
+    subjects.push({ subject: sub, faculty: fac, rating: ratingLabel, comments: comments });
+  }
+  if(!atLeastOne){ alert('Please fill at least one subject feedback.'); return; }
+
+  try{
+    await addDoc(collection(db,'feedbacks'), { name, email, usn, course, subjects, timestamp: new Date() });
+    alert('Thank you for your feedback!');
+    this.reset();
+    document.querySelectorAll('.star').forEach(s=>s.classList.remove('selected'));
+    document.querySelectorAll('.rating-text').forEach(rt=>rt.textContent='');
+    document.querySelectorAll('.stars').forEach(sd=>sd.dataset.selected='0');
+  } catch(e){ console.error('Error adding feedback:',e); alert('Error submitting feedback.'); }
+
+});
+
+});
+</script>
+
+</body>
+</html>
